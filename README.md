@@ -52,6 +52,29 @@ PowerShell -ExecutionPolicy Bypass -File .\run_tests.ps1
 - `lambda_function.py`: orchestrates the complete pipeline.
 - `server.py`: runs the local web dashboard.
 
+## Next.js Frontend (`web/`)
+
+A polished Next.js 14 + Tailwind dashboard lives at `web/`. It's the recommended way to demo Cloud Thrift — bento-grid layout, animated count-up on the savings hero, live action feed.
+
+```powershell
+# Terminal 1 — backend (this directory)
+python server.py
+
+# Terminal 2 — frontend
+cd web
+npm install
+npm run dev
+# Open http://localhost:3000
+```
+
+The frontend calls two endpoints on `server.py`:
+- `GET /api/snapshot` — initial inventory (added in this PR; runs no actions)
+- `POST /api/run` — existing endpoint, runs the full optimization pipeline
+
+`server.py` was patched to add CORS headers and the new `/api/snapshot` endpoint so the Next.js dev server (port 3000) can call the Python backend (port 8000).
+
+See `web/README.md` for design notes and file structure.
+
 ## AWS Mode
 
 The code includes optional read-only AWS discovery paths through Boto3 by passing `source="aws"`. Destructive AWS actions are blocked unless both are true:

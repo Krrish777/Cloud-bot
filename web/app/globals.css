@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #F4F1EA;
+  --bg-2: #FBF9F4;
+  --card: #FFFFFF;
+  --ink: #0A0E0C;
+  --ink-2: #2A2F2C;
+  --muted: #6B716F;
+  --line: #E8E3D8;
+  --accent: #0E7C4E;
+  --accent-2: #15A66B;
+  --accent-glow: #B8E5CF;
+  --warn: #C46B1E;
+}
+
+html, body {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(184, 229, 207, 0.45), transparent 50%),
+    radial-gradient(circle at 92% 90%, rgba(255, 226, 181, 0.35), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Hero gradient mesh */
+.hero-mesh {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(21, 166, 107, 0.18), transparent 55%),
+    radial-gradient(circle at 0% 100%, rgba(255, 200, 130, 0.12), transparent 55%),
+    var(--card);
+}
+
+/* Gradient text for the hero savings number */
+.savings-gradient {
+  background: linear-gradient(135deg, var(--ink) 0%, var(--accent) 70%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Pulse glow on live indicator */
+.live-glow {
+  box-shadow: 0 0 0 4px rgba(21, 166, 107, 0.18);
+}
+
+/* Logo decorative chart */
+.logo-mark {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  box-shadow: 0 6px 18px rgba(14, 124, 78, 0.28);
+  position: relative;
+}
+.logo-mark::after {
+  content: "";
+  position: absolute; inset: 9px;
+  background: var(--card); border-radius: 4px;
+  clip-path: polygon(0 60%, 30% 30%, 50% 50%, 70% 20%, 100% 40%, 100% 100%, 0 100%);
+}
+
+/* Decorative pulses on stat cards */
+.idle-pulse {
+  position: absolute; right: -40px; top: -40px;
+  width: 140px; height: 140px;
+  background: radial-gradient(circle, rgba(255, 200, 130, 0.45), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.stopped-pulse {
+  position: absolute; right: -30px; bottom: -30px;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, rgba(21, 166, 107, 0.35), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Heatmap cells */
+.heat-1 { background: #E8F5EE; }
+.heat-2 { background: #BCE3CC; }
+.heat-3 { background: #6FC59A; }
+.heat-4 { background: #2DA66E; }
+.heat-idle { background: #FFD9A8; }
+.heat-stopped { background: #D8DBDD; }
+
+/* Sparkline path color */
+.spark-stroke { stroke: var(--accent-2); }

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+
+# Reports / runtime artifacts (keep dirs but ignore generated files)
+reports/cloudthrift_*.json
+reports/cloudthrift_*.csv
+reports/outbox/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

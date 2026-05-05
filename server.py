@@ -10,6 +10,17 @@ from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 from lambda_function import LocalContext, run_cloud_thrift
+from monitor import (
+    collect_ec2_metrics,
+    get_cost_data,
+    list_ec2_instances,
+    list_lambda_functions,
+    list_rds_instances,
+    list_unattached_ebs_volumes,
+    load_demo_inventory,
+)
+from policy_engine import build_utilization_summary, load_policy
+from report_generator import aggregate_service_costs
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
@@ -26,6 +37,8 @@ class CloudThriftHandler(BaseHTTPRequestHandler):
             self._serve_file(STATIC_DIR / "index.html")
         elif parsed.path == "/api/latest":
             self._send_json(LATEST_RESULT or {"message": "No run has been executed yet."})
+        elif parsed.path == "/api/snapshot":
+            self._serve_snapshot()
         elif parsed.path == "/api/run":
             query = parse_qs(parsed.query)
             payload = {
@@ -59,6 +72,17 @@ class CloudThriftHandler(BaseHTTPRequestHandler):
             return
         self._execute_run(payload)
 
+    def do_OPTIONS(self) -> None:
+        self.send_response(204)
+        self._cors_headers()
+        self.end_headers()
+
+    def _cors_headers(self) -> None:
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+        self.send_header("Access-Control-Max-Age", "86400")
+
     def log_message(self, fmt: str, *args: Any) -> None:
         print("[CloudThrift]", fmt % args)
 
@@ -71,9 +95,51 @@ class CloudThriftHandler(BaseHTTPRequestHandler):
             return
         self._send_json(LATEST_RESULT)
 
+    def _serve_snapshot(self) -> None:
+        """Return the current inventory + utilization without executing actions."""
+        try:
+            policy = load_policy("config.json")
+            region = policy.get("region", "ap-south-1")
+            source = "demo"
+            instances = list_ec2_instances(region, source)
+            ebs_volumes = list_unattached_ebs_volumes(region, source)
+            rds_instances = list_rds_instances(region, source)
+            lambda_functions = list_lambda_functions(region, source)
+            metrics = collect_ec2_metrics(
+                instances, int(policy.get("lookback_days", 7)), region, source
+            )
+            cost_data = get_cost_data(days=28, source=source)
+            utilization_summary = build_utilization_summary(
+                instances, metrics, ebs_volumes, rds_instances, lambda_functions, policy
+            )
+            service_costs = aggregate_service_costs(cost_data)
+            inventory = load_demo_inventory()
+            self._send_json(
+                {
+                    "account_id": inventory.get("account_id", "unknown"),
+                    "region": region,
+                    "instances": instances,
+                    "ec2_metrics": metrics,
+                    "ebs_volumes": ebs_volumes,
+                    "rds_instances": rds_instances,
+                    "lambda_functions": lambda_functions,
+                    "utilization_summary": utilization_summary,
+                    "service_costs": service_costs,
+                    "policy": {
+                        "idle_cpu_threshold": policy.get("idle_cpu_threshold"),
+                        "rds_cpu_threshold": policy.get("rds_cpu_threshold"),
+                        "lookback_days": policy.get("lookback_days"),
+                        "resource_types": policy.get("resource_types"),
+                    },
+                }
+            )
+        except Exception as exc:
+            self._send_json({"error": str(exc)}, status=500)
+
     def _send_json(self, payload: dict[str, Any], status: int = 200) -> None:
         body = json.dumps(payload).encode("utf-8")
         self.send_response(status)
+        self._cors_headers()
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
