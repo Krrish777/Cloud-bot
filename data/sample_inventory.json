@@ -1,0 +1,142 @@
+{
+  "account_id": "123456789012",
+  "region": "ap-south-1",
+  "instances": [
+    {
+      "InstanceId": "i-0ctwebdev01",
+      "Name": "web-dev-01",
+      "InstanceType": "t3.medium",
+      "State": "running",
+      "LaunchTime": "2026-04-02T08:15:00Z",
+      "AvailabilityZone": "ap-south-1a",
+      "Environment": "dev",
+      "Owner": "frontend-team",
+      "HourlyRate": 0.096,
+      "AvgCPU": 1.2,
+      "NetworkInMB": 128,
+      "Tags": {"Project": "CloudThrift", "Schedule": "office-hours"}
+    },
+    {
+      "InstanceId": "i-0ctworker02",
+      "Name": "batch-worker-idle",
+      "InstanceType": "t3.small",
+      "State": "running",
+      "LaunchTime": "2026-03-18T02:40:00Z",
+      "AvailabilityZone": "ap-south-1b",
+      "Environment": "test",
+      "Owner": "data-team",
+      "HourlyRate": 0.048,
+      "AvgCPU": 0.8,
+      "NetworkInMB": 42,
+      "Tags": {"Project": "CloudThrift", "Schedule": "always-on"}
+    },
+    {
+      "InstanceId": "i-0ctapi03",
+      "Name": "api-prod-01",
+      "InstanceType": "m5.large",
+      "State": "running",
+      "LaunchTime": "2026-01-11T10:05:00Z",
+      "AvailabilityZone": "ap-south-1a",
+      "Environment": "prod",
+      "Owner": "platform-team",
+      "HourlyRate": 0.192,
+      "AvgCPU": 67.4,
+      "NetworkInMB": 9812,
+      "Tags": {"Project": "CloudThrift", "Critical": "true"}
+    },
+    {
+      "InstanceId": "i-0ctstopped04",
+      "Name": "legacy-stopped",
+      "InstanceType": "t3.micro",
+      "State": "stopped",
+      "LaunchTime": "2026-02-08T13:30:00Z",
+      "AvailabilityZone": "ap-south-1c",
+      "Environment": "dev",
+      "Owner": "qa-team",
+      "HourlyRate": 0.012,
+      "AvgCPU": 0.0,
+      "NetworkInMB": 0,
+      "Tags": {"Project": "CloudThrift"}
+    }
+  ],
+  "ebs_volumes": [
+    {
+      "VolumeId": "vol-0ctunused01",
+      "Name": "old-build-cache",
+      "Size": 120,
+      "VolumeType": "gp3",
+      "Status": "available",
+      "CreateTime": "2026-02-10T11:12:00Z",
+      "MonthlyRatePerGb": 0.08,
+      "Encrypted": true
+    },
+    {
+      "VolumeId": "vol-0ctunused02",
+      "Name": "orphaned-db-snapshot",
+      "Size": 320,
+      "VolumeType": "gp3",
+      "Status": "available",
+      "CreateTime": "2026-01-29T19:44:00Z",
+      "MonthlyRatePerGb": 0.08,
+      "Encrypted": true
+    },
+    {
+      "VolumeId": "vol-0ctattached03",
+      "Name": "api-prod-root",
+      "Size": 80,
+      "VolumeType": "gp3",
+      "Status": "in-use",
+      "CreateTime": "2026-01-11T10:05:00Z",
+      "MonthlyRatePerGb": 0.08,
+      "Encrypted": true
+    }
+  ],
+  "rds_instances": [
+    {
+      "DBInstanceIdentifier": "cloudthrift-analytics-dev",
+      "Engine": "postgres",
+      "DBInstanceClass": "db.t3.medium",
+      "DBInstanceStatus": "available",
+      "Environment": "dev",
+      "HourlyRate": 0.24,
+      "AvgCPU": 3.6,
+      "AllocatedStorage": 100
+    },
+    {
+      "DBInstanceIdentifier": "customer-core-prod",
+      "Engine": "mysql",
+      "DBInstanceClass": "db.m6g.large",
+      "DBInstanceStatus": "available",
+      "Environment": "prod",
+      "HourlyRate": 0.38,
+      "AvgCPU": 38.5,
+      "AllocatedStorage": 200
+    }
+  ],
+  "lambda_functions": [
+    {
+      "FunctionName": "dev-image-resizer",
+      "Runtime": "python3.10",
+      "MemorySize": 256,
+      "LastModified": "2026-03-21T09:18:00Z",
+      "Invocations": 0,
+      "MonthlyCost": 3.0
+    },
+    {
+      "FunctionName": "prod-order-notifier",
+      "Runtime": "python3.10",
+      "MemorySize": 512,
+      "LastModified": "2026-04-29T16:01:00Z",
+      "Invocations": 18433,
+      "MonthlyCost": 18.7
+    }
+  ],
+  "costs": [
+    {"Service": "Amazon Relational Database Service", "Amount": 197.4, "Unit": "USD"},
+    {"Service": "Amazon Elastic Compute Cloud - Compute", "Amount": 145.2, "Unit": "USD"},
+    {"Service": "EC2 - Other", "Amount": 42.9, "Unit": "USD"},
+    {"Service": "Amazon Simple Storage Service", "Amount": 27.35, "Unit": "USD"},
+    {"Service": "AWS Lambda", "Amount": 21.7, "Unit": "USD"},
+    {"Service": "Amazon CloudWatch", "Amount": 12.5, "Unit": "USD"}
+  ]
+}

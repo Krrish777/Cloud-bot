@@ -1,0 +1,7 @@
+ResourceId,ResourceName,ResourceType,ActionType,Status,EstimatedSavings,Timestamp,SnapshotId,Message
+cloudthrift-analytics-dev,cloudthrift-analytics-dev,RDS,STOP_RDS,DryRun,172.8,2026-05-04T14:29:02Z,,Would stop RDS instance cloudthrift-analytics-dev
+i-0ctwebdev01,web-dev-01,EC2,STOP,DryRun,69.12,2026-05-04T14:29:02Z,,Would stop EC2 instance i-0ctwebdev01
+i-0ctworker02,batch-worker-idle,EC2,STOP,DryRun,34.56,2026-05-04T14:29:02Z,,Would stop EC2 instance i-0ctworker02
+vol-0ctunused02,orphaned-db-snapshot,EBS,DELETE,DryRun,25.6,2026-05-04T14:29:02Z,N/A,Would snapshot and delete EBS volume vol-0ctunused02
+vol-0ctunused01,old-build-cache,EBS,DELETE,DryRun,9.6,2026-05-04T14:29:02Z,N/A,Would snapshot and delete EBS volume vol-0ctunused01
+dev-image-resizer,dev-image-resizer,Lambda,REVIEW_LAMBDA,DryRun,3.0,2026-05-04T14:29:02Z,,Would mark Lambda function dev-image-resizer for cleanup review

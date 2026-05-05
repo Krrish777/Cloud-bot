@@ -1,0 +1,228 @@
+{
+  "ReportID": "eec2813c-9af1-4287-85ba-f0110d78c063",
+  "GeneratedAt": "2026-05-04T14:29:25Z",
+  "AccountID": "123456789012",
+  "Region": "ap-south-1",
+  "ExecutionMode": "Dry-Run",
+  "RequestID": "local-542624ff960d",
+  "Policy": {
+    "idle_cpu_threshold": 5,
+    "lookback_days": 7,
+    "resource_types": [
+      "EC2",
+      "EBS",
+      "RDS",
+      "Lambda"
+    ]
+  },
+  "Summary": {
+    "TotalSpend": 447.05,
+    "TotalEstimatedSavings": 314.68,
+    "RecommendationsCount": 6,
+    "ActionsCount": 6,
+    "SuccessfulActions": 6,
+    "FailedActions": 0,
+    "TopCostDrivers": [
+      [
+        "Amazon Relational Database Service",
+        197.4
+      ],
+      [
+        "Amazon Elastic Compute Cloud - Compute",
+        145.2
+      ],
+      [
+        "EC2 - Other",
+        42.9
+      ]
+    ]
+  },
+  "ServiceCostBreakdown": {
+    "Amazon Relational Database Service": 197.4,
+    "Amazon Elastic Compute Cloud - Compute": 145.2,
+    "EC2 - Other": 42.9,
+    "Amazon Simple Storage Service": 27.35,
+    "AWS Lambda": 21.7,
+    "Amazon CloudWatch": 12.5
+  },
+  "ResourceUtilizationSummary": {
+    "Active": 3,
+    "Idle": 4,
+    "Stopped": 0,
+    "Unattached": 2
+  },
+  "Recommendations": [
+    {
+      "ResourceID": "cloudthrift-analytics-dev",
+      "ResourceType": "RDS",
+      "ResourceName": "cloudthrift-analytics-dev",
+      "Reason": "Average CPU utilization 3.6% is below RDS threshold 10.0% for a non-production database",
+      "Action": "STOP_RDS",
+      "Risk": "Medium",
+      "EstimatedMonthlySavings": 172.8,
+      "GeneratedTimestamp": "2026-05-04T14:29:25Z",
+      "Metrics": {
+        "AvgCPU": 3.6,
+        "Threshold": 10.0
+      },
+      "Priority": 1
+    },
+    {
+      "ResourceID": "i-0ctwebdev01",
+      "ResourceType": "EC2",
+      "ResourceName": "web-dev-01",
+      "Reason": "Average CPU utilization 1.2% is below idle threshold 5.0%",
+      "Action": "STOP",
+      "Risk": "Low",
+      "EstimatedMonthlySavings": 69.12,
+      "GeneratedTimestamp": "2026-05-04T14:29:25Z",
+      "Metrics": {
+        "AvgCPU": 1.2,
+        "Threshold": 5.0
+      },
+      "Priority": 2
+    },
+    {
+      "ResourceID": "i-0ctworker02",
+      "ResourceType": "EC2",
+      "ResourceName": "batch-worker-idle",
+      "Reason": "Average CPU utilization 0.8% is below idle threshold 5.0%",
+      "Action": "STOP",
+      "Risk": "Low",
+      "EstimatedMonthlySavings": 34.56,
+      "GeneratedTimestamp": "2026-05-04T14:29:25Z",
+      "Metrics": {
+        "AvgCPU": 0.8,
+        "Threshold": 5.0
+      },
+      "Priority": 3
+    },
+    {
+      "ResourceID": "vol-0ctunused02",
+      "ResourceType": "EBS",
+      "ResourceName": "orphaned-db-snapshot",
+      "Reason": "Volume is unattached and wasting 320GB of gp3 storage",
+      "Action": "DELETE",
+      "Risk": "Medium",
+      "EstimatedMonthlySavings": 25.6,
+      "GeneratedTimestamp": "2026-05-04T14:29:25Z",
+      "Metrics": {
+        "SizeGB": 320.0,
+        "MonthlyRatePerGb": 0.08
+      },
+      "Priority": 4
+    },
+    {
+      "ResourceID": "vol-0ctunused01",
+      "ResourceType": "EBS",
+      "ResourceName": "old-build-cache",
+      "Reason": "Volume is unattached and wasting 120GB of gp3 storage",
+      "Action": "DELETE",
+      "Risk": "Medium",
+      "EstimatedMonthlySavings": 9.6,
+      "GeneratedTimestamp": "2026-05-04T14:29:25Z",
+      "Metrics": {
+        "SizeGB": 120.0,
+        "MonthlyRatePerGb": 0.08
+      },
+      "Priority": 5
+    },
+    {
+      "ResourceID": "dev-image-resizer",
+      "ResourceType": "Lambda",
+      "ResourceName": "dev-image-resizer",
+      "Reason": "Function has 0 invocations in the lookback window",
+      "Action": "REVIEW_LAMBDA",
+      "Risk": "Low",
+      "EstimatedMonthlySavings": 3.0,
+      "GeneratedTimestamp": "2026-05-04T14:29:25Z",
+      "Metrics": {
+        "Invocations": 0,
+        "Threshold": 1
+      },
+      "Priority": 6
+    }
+  ],
+  "ActionResults": [
+    {
+      "ResourceId": "cloudthrift-analytics-dev",
+      "DBInstanceIdentifier": "cloudthrift-analytics-dev",
+      "ResourceType": "RDS",
+      "ActionType": "STOP_RDS",
+      "Status": "DryRun",
+      "Message": "Would stop RDS instance cloudthrift-analytics-dev",
+      "Timestamp": "2026-05-04T14:29:25Z",
+      "EstimatedSavings": 172.8,
+      "ResourceName": "cloudthrift-analytics-dev",
+      "Reason": "Average CPU utilization 3.6% is below RDS threshold 10.0% for a non-production database",
+      "Priority": 1
+    },
+    {
+      "ResourceId": "i-0ctwebdev01",
+      "InstanceId": "i-0ctwebdev01",
+      "ResourceType": "EC2",
+      "ActionType": "STOP",
+      "Status": "DryRun",
+      "Message": "Would stop EC2 instance i-0ctwebdev01",
+      "Timestamp": "2026-05-04T14:29:25Z",
+      "EstimatedSavings": 69.12,
+      "ResourceName": "web-dev-01",
+      "Reason": "Average CPU utilization 1.2% is below idle threshold 5.0%",
+      "Priority": 2
+    },
+    {
+      "ResourceId": "i-0ctworker02",
+      "InstanceId": "i-0ctworker02",
+      "ResourceType": "EC2",
+      "ActionType": "STOP",
+      "Status": "DryRun",
+      "Message": "Would stop EC2 instance i-0ctworker02",
+      "Timestamp": "2026-05-04T14:29:25Z",
+      "EstimatedSavings": 34.56,
+      "ResourceName": "batch-worker-idle",
+      "Reason": "Average CPU utilization 0.8% is below idle threshold 5.0%",
+      "Priority": 3
+    },
+    {
+      "ResourceId": "vol-0ctunused02",
+      "VolumeId": "vol-0ctunused02",
+      "ResourceType": "EBS",
+      "ActionType": "DELETE",
+      "Status": "DryRun",
+      "Message": "Would snapshot and delete EBS volume vol-0ctunused02",
+      "SnapshotId": "N/A",
+      "Timestamp": "2026-05-04T14:29:25Z",
+      "EstimatedSavings": 25.6,
+      "ResourceName": "orphaned-db-snapshot",
+      "Reason": "Volume is unattached and wasting 320GB of gp3 storage",
+      "Priority": 4
+    },
+    {
+      "ResourceId": "vol-0ctunused01",
+      "VolumeId": "vol-0ctunused01",
+      "ResourceType": "EBS",
+      "ActionType": "DELETE",
+      "Status": "DryRun",
+      "Message": "Would snapshot and delete EBS volume vol-0ctunused01",
+      "SnapshotId": "N/A",
+      "Timestamp": "2026-05-04T14:29:25Z",
+      "EstimatedSavings": 9.6,
+      "ResourceName": "old-build-cache",
+      "Reason": "Volume is unattached and wasting 120GB of gp3 storage",
+      "Priority": 5
+    },
+    {
+      "ResourceId": "dev-image-resizer",
+      "FunctionName": "dev-image-resizer",
+      "ResourceType": "Lambda",
+      "ActionType": "REVIEW_LAMBDA",
+      "Status": "DryRun",
+      "Message": "Would mark Lambda function dev-image-resizer for cleanup review",
+      "Timestamp": "2026-05-04T14:29:25Z",
+      "EstimatedSavings": 3.0,
+      "ResourceName": "dev-image-resizer",
+      "Reason": "Function has 0 invocations in the lookback window",
+      "Priority": 6
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+To: admin@yourorganization.com
+From: cloudthrift@yourdomain.com
+Subject: [Cloud Thrift] Optimization Complete - 6 Actions | $314.68 Saved
+
+Cloud Thrift - Autonomous Cost Optimization Report
+
+Execution Time: 2026-05-04 14:24 UTC
+
+SUMMARY
+Total Actions Processed: 6
+Total Estimated Monthly Savings: $314.68
+
+OPTIMIZATION ACTIONS
+- cloudthrift-analytics-dev | STOP_RDS | DryRun | $172.80/mo
+- i-0ctwebdev01 | STOP | DryRun | $69.12/mo
+- i-0ctworker02 | STOP | DryRun | $34.56/mo
+- vol-0ctunused02 | DELETE | DryRun | $25.60/mo
+- vol-0ctunused01 | DELETE | DryRun | $9.60/mo
+- dev-image-resizer | REVIEW_LAMBDA | DryRun | $3.00/mo
+
+FULL REPORT DOWNLOAD
+/reports/cloudthrift_actions_local-e15a4364d4ca.csv

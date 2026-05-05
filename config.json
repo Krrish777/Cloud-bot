@@ -1,0 +1,41 @@
+{
+  "project_name": "Cloud Thrift",
+  "source": "demo",
+  "region": "ap-south-1",
+  "idle_cpu_threshold": 5.0,
+  "rds_cpu_threshold": 10.0,
+  "lambda_invocation_threshold": 1,
+  "lookback_days": 7,
+  "hourly_rate": 0.096,
+  "ebs_rate_per_gb": 0.08,
+  "rds_hourly_rate": 0.24,
+  "lambda_idle_monthly_savings": 3.0,
+  "action_type": "STOP",
+  "dry_run": true,
+  "allow_aws_mutations": false,
+  "admin_email": "admin@yourorganization.com",
+  "report_bucket": "cloud-thrift-reports",
+  "reports_dir": "reports",
+  "audit_log_path": "data/audit_log.jsonl",
+  "outbox_dir": "reports/outbox",
+  "savings_alert_threshold": 100.0,
+  "resource_types": ["EC2", "EBS", "RDS", "Lambda"],
+  "schedule_window": {
+    "start_hour": 8,
+    "stop_hour": 20,
+    "timezone": "Asia/Kolkata",
+    "enabled": true
+  },
+  "notification": {
+    "enabled": true,
+    "on_action_executed": true,
+    "on_threshold_breach": true,
+    "report_format": "CSV",
+    "send_real_email": false
+  },
+  "dynamodb": {
+    "enabled": false,
+    "table_name": "CloudThriftActionLogs",
+    "ttl_days": 365
+  }
+}
